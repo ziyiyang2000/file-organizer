@@ -1,40 +1,42 @@
-# File Organizer 📁
+# File Organizer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-A lightweight, well-structured Python CLI tool to organize files in a directory by file extension or modification date.
+A lightweight Python CLI that organizes files in a directory by file extension or modification date.
 
 ## Features
-- Organize by extension (e.g. images/, documents/, code/)
-- Organize by date (year/month folders)
-- Dry-run mode to preview changes
-- Configurable ignore patterns
-- Clear logging and error handling
+
+- Organize by extension (for example `pdf/`, `png/`, `no_extension/`)
+- Organize by date (`year/month` folders based on modification time)
+- Dry-run mode to preview moves without changing anything
 
 ## Installation
+
 ```bash
 git clone https://github.com/ziyiyang2000/file-organizer.git
 cd file-organizer
 pip install -e .
 ```
 
-Or just run the script directly.
-
 ## Usage
+
 ```bash
 # Organize by extension
-python -m file_organizer /path/to/folder --by extension
+file-organizer /path/to/folder --by extension
 
 # Organize by date
-python -m file_organizer /path/to/folder --by date
+file-organizer /path/to/folder --by date
 
-# Dry run (preview only)
-python -m file_organizer /path/to/folder --by extension --dry-run
+# Preview only
+file-organizer /path/to/folder --by extension --dry-run
+
+# Without installing the entry point
+python -m file_organizer.cli /path/to/folder --by extension --dry-run
 ```
 
-## Project Structure
+## Project structure
+
 ```
 file_organizer/
 ├── __init__.py
@@ -46,7 +48,9 @@ tests/
 ```
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs and issues welcome!
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome.
 
 ## License
+
 MIT © Ziyi Yang
